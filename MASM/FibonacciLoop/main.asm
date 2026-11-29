@@ -12,25 +12,22 @@ n		DD 46
 
 main PROC near
 _main:
-	
+	mov		eax, n	; eax = n
+	mov		ecx, eax		
+	mov		ebx, 1			; previous = 1
+	mov		edx, 1			; current = 1
+	mov		eax, 1			; next = 1
 
-
-mov ebx, 1 ; previous
-mov ecx, 1 ; current
-mov	edx, 0 ; next
-mov eax, 3 ; i
+	cmp		ecx, 2
+	jbe		_done			
+	sub		ecx, 2		
 
 _loop:
-	
-	cmp		n, eax ; eax is i 
-	jl		_done
-
-	lea edx, [ecx + ebx] ; next = current + previous 
-	mov ebx, ecx ; previous = current
-	mov ecx, edx ; current = next 
-
-	inc		eax 
-	jmp _loop
+	mov		eax, edx		; next = current
+	add		eax, ebx		; next = current + previous
+	mov		ebx, edx		; previous = current
+	mov		edx, eax		; current = next
+	loop	_loop			
 	
 
 _done:
