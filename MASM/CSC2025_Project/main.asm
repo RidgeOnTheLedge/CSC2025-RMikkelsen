@@ -19,6 +19,8 @@ promptResult			DB	'The multiplication result is: ', 0
 
 main PROC near
 _main:
+
+	; Prolog
 	push	offset promptNum1
 	call	_writeline
 	add		esp,	4
@@ -59,6 +61,7 @@ _main:
 	add		esp,	4
 
 
+	; Epilog
 	push 0
 	call _ExitProcess@4
 

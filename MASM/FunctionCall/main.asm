@@ -6,6 +6,8 @@ extern _WriteConsoleA@20:near
 extern _GetStdHandle@4:near
 extern _writeline: near
 
+
+
 .data
 
 
